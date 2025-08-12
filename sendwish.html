@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Wish - Pakistan Events</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #006400, #008000);
+      color: white;
+    }
+    .wish-card {
+      background: white;
+      color: black;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-custom {
+      background-color: #006400;
+      color: white;
+    }
+    .btn-custom:hover {
+      background-color: #004d00;
+    }
+  </style>
+</head>
+<body>
+
+
+    <!-- Independence Day Header -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #006600;">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" href="#">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Pakistan.svg/50px-Flag_of_Pakistan.svg.png" alt="Flag" width="30" height="20" class="me-2">
+      14th August Special
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="events.html">Pakistan Events</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/sendwish.html">Send Wish</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/chatbot.html">Chatbot</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">📩 Send Your Wish</h2>
+    <div class="wish-card mx-auto" style="max-width: 500px;">
+      <form id="wishForm">
+        <div class="mb-3">
+          <label class="form-label">Your Name</label>
+          <input type="text" id="senderName" class="form-control" placeholder="Enter your name" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Receiver Number (with country code)</label>
+          <input type="tel" id="receiverNumber" class="form-control" placeholder="e.g. 923001234567" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Select Event</label>
+          <select id="eventName" class="form-select" required>
+            <option value="">-- Select Event --</option>
+            <option>Independence Day (14 August)</option>
+            <option>Pakistan Day (23 March)</option>
+            <option>Defence Day (6 September)</option>
+            <option>Eid ul Fitr</option>
+            <option>Eid ul Adha</option>
+            <option>Ramadan Kareem</option>
+            <option>Allama Iqbal Day (9 November)</option>
+            <option>Quaid-e-Azam Day (25 December)</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Your Message</label>
+          <textarea id="message" class="form-control" rows="4" placeholder="Write your wish..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-custom w-100">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("wishForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let sender = document.getElementById("senderName").value;
+      let number = document.getElementById("receiverNumber").value;
+      let event = document.getElementById("eventName").value;
+      let message = document.getElementById("message").value;
+
+      let finalMessage = `🎉 ${event} Mubarak! 🎉\nFrom: ${sender}\n\n${message}`;
+      let whatsappLink = `https://wa.me/${number}?text=${encodeURIComponent(finalMessage)}`;
+
+      window.open(whatsappLink, "_blank");
+    });
+  </script>
+
+</body>
+</html>

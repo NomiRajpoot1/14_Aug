@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 August Chatbot</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    background-color: #006600;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.chat-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: white;
+    color: black;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+}
+.chat-box {
+    height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+.message {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 80%;
+    animation: fadeInUp 0.5s ease;
+}
+.user {
+    background-color: #c8facc;
+    align-self: flex-end;
+}
+.bot {
+    background-color: #e6ffe6;
+}
+.typing {
+    font-style: italic;
+    color: gray;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+    <!-- Independence Day Header -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #006600;">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" href="#">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Pakistan.svg/50px-Flag_of_Pakistan.svg.png" alt="Flag" width="30" height="20" class="me-2">
+      14th August Special
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="events.html">Pakistan Events</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/sendwish.html">Send Wish</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/chatbot.html">Chatbot</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+<div class="chat-container">
+    <h3 class="text-center text-success mb-3">🇵🇰 14 August Chatbot</h3>
+    <div id="chatBox" class="chat-box d-flex flex-column"></div>
+    <div class="input-group mt-3">
+        <input type="text" id="userInput" class="form-control" placeholder="Ask about 14 August...">
+        <button class="btn btn-success" onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+// Q&A dataset
+const responses = [
+    { keywords: ["14 august", "independence day", "azaadi"], reply: "14 August Pakistan ka Independence Day hai, jab hum ne 1947 me azaadi hasil ki 🇵🇰." },
+    { keywords: ["kab", "date", "din"], reply: "14 August har saal Pakistan me celebrate hota hai." },
+    { keywords: ["founder", "quaid", "muhammad ali jinnah"], reply: "Quaid-e-Azam Muhammad Ali Jinnah Pakistan ke founder hain." },
+    { keywords: ["flag", "jhanda", "rang"], reply: "Pakistan ka flag sabz aur safed hai, safed minorities ka aur sabz Muslims ka nishan hai." },
+    { keywords: ["anthem", "tarana", "qaumi"], reply: "Pakistan ka national anthem 'Qaumi Tarana' Hafeez Jalandhari ne likha tha." },
+    { keywords: ["capital", "islami"], reply: "Pakistan ki capital Islamabad hai." },
+    { keywords: ["allama iqbal", "poet"], reply: "Allama Iqbal Pakistan ke national poet aur visionary leader hain." },
+    { keywords: ["why celebrate", "kyun manate", "reason"], reply: "14 August celebrate karte hain taake azaadi ki qurbaniyan yaad rahen." },
+    { keywords: ["first prime minister", "liaquat ali khan"], reply: "Pakistan ke pehle Prime Minister Liaquat Ali Khan the." },
+    { keywords: ["creation", "banaya", "formation"], reply: "Pakistan 14 August 1947 ko British India se azaad hua." },
+    { keywords: ["national flower", "gul"], reply: "Pakistan ka national flower 'Jasmine' hai." },
+    { keywords: ["national animal"], reply: "Pakistan ka national animal Markhor hai." },
+    { keywords: ["national bird"], reply: "Pakistan ka national bird Chukar Partridge hai." },
+    { keywords: ["national sport"], reply: "Pakistan ka national sport Field Hockey hai." },
+    { keywords: ["largest city"], reply: "Pakistan ka sabse bara shehar Karachi hai." },
+    { keywords: ["language", "zuban"], reply: "Pakistan ki national language Urdu hai, jabke official language English hai." },
+    { keywords: ["currency"], reply: "Pakistan ki currency Pakistani Rupee (PKR) hai." },
+    { keywords: ["mountain", "k2"], reply: "K2, jo duniya ka doosra sabse uncha pahad hai, Pakistan me hai." },
+    { keywords: ["motto", "nara"], reply: "Pakistan ka motto hai 'Iman, Ittehad, Qurbani'." },
+    { keywords: ["green white", "colours"], reply: "Green colour Muslims ka symbol hai aur white minorities ka nishan hai." },
+    { keywords: ["independence leader", "freedom leader"], reply: "Quaid-e-Azam Muhammad Ali Jinnah aur Liaquat Ali Khan ne azaadi ke liye bara kirdar ada kiya." },
+    { keywords: ["national dress", "libas"], reply: "Pakistan ka national dress Shalwar Kameez hai." },
+    { keywords: ["national drink", "peena"], reply: "Pakistan ka national drink Sugarcane juice (Ganne ka ras) hai." },
+    { keywords: ["national fruit"], reply: "Pakistan ka national fruit Mango (Aam) hai." },
+    { keywords: ["independence struggle", "tehreek"], reply: "Pakistan ki azaadi Tehreek-e-Pakistan ke zariye hasil hui jo All India Muslim League ne chalai." },
+    { keywords: ["independence time", "raat", "subah"], reply: "Pakistan ka waqt azaadi ke din rat ke 12 baj kar 1 minute par shuru hua." },
+    { keywords: ["national monument"], reply: "Pakistan ka famous national monument Minar-e-Pakistan Lahore me hai." },
+    { keywords: ["first constitution"], reply: "Pakistan ka pehla constitution 1956 me lagu hua." },
+    { keywords: ["partition", "batwara"], reply: "1947 ka batwara India aur Pakistan ke beech hua, jis me millions log migrate hue." },
+    { keywords: ["national airline"], reply: "Pakistan ki national airline Pakistan International Airlines (PIA) hai." }
+];
+
+
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const message = input.value.trim();
+    if (message === "") return;
+    
+    addMessage(message, "user");
+    input.value = "";
+    
+    showTyping();
+    setTimeout(() => botReply(message), 1000); // delay for typing effect
+}
+
+function addMessage(text, sender) {
+    const chatBox = document.getElementById("chatBox");
+    const msgDiv = document.createElement("div");
+    msgDiv.classList.add("message", sender);
+    msgDiv.textContent = text;
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showTyping() {
+    const chatBox = document.getElementById("chatBox");
+    const typingDiv = document.createElement("div");
+    typingDiv.classList.add("message", "bot", "typing");
+    typingDiv.textContent = "Typing...";
+    typingDiv.id = "typingIndicator";
+    chatBox.appendChild(typingDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function botReply(userMessage) {
+    // remove typing animation
+    const typingIndicator = document.getElementById("typingIndicator");
+    if (typingIndicator) typingIndicator.remove();
+
+    const lowerMsg = userMessage.toLowerCase();
+    let reply = "Sorry, main sirf 14 August se related sawalon ka jawab deta hoon 🇵🇰.";
+
+    // keyword matching
+    for (let item of responses) {
+        if (item.keywords.some(keyword => lowerMsg.includes(keyword))) {
+            reply = item.reply;
+            break;
+        }
+    }
+
+    addMessage("🤖 " + reply, "bot");
+}
+</script>
+
+</body>
+</html>
